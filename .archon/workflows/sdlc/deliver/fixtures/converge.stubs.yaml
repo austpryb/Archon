@@ -59,5 +59,9 @@ rev2__synthesize:
   findings_summary: "stub: no open Critical/Important"
 flag2: '{"ready":"true"}'
 gate-ready: '{"ready":"true"}'
+validate__validate:
+  green: true
+  summary: "stub: full gate green"
+gate-validated: '{"validated":"true"}'
 await-checks: "all 2 check(s) green"
 flip-ready: "https://github.com/example/repo/pull/1"

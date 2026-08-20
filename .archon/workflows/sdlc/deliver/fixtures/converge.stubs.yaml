@@ -1,5 +1,7 @@
-# Dry-run fixture: the converge path — round 1 finds blocking issues, fix runs,
-# round 2 (light) is ready, the run flips the PR. Fully stubbed wiring proof.
+# Dry-run fixture: the initial review finds blockers, one correction runs green,
+# its light review is ready, and the run flips the PR. `until_bash` is not
+# executed by dry-run, so the simulator honestly assumes completion after this
+# structurally exercised iteration; real multi-iteration convergence is dogfood.
 impl__record-start: '{"start":"recorded"}'
 impl__implement:
   done: true
@@ -9,8 +11,8 @@ impl__record-green: '{"green":"recorded"}'
 impl__assert-changed: "3 files changed"
 gate-green: '{"gate":"green"}'
 pr__pr: "https://github.com/example/repo/pull/1 (draft)"
-rev1__scope: "target recorded; head sha stubbed"
-rev1__choose:
+review__scope: "target recorded; head sha stubbed"
+review__choose:
   run_tests: "true"
   run_errors: "true"
   run_comments: "false"
@@ -18,18 +20,18 @@ rev1__choose:
   run_docs: "false"
   run_simplify: "false"
   reasoning: "stub"
-rev1__code: "2 findings (Important)"
-rev1__seams: "0 findings"
-rev1__tests: "1 finding (Important)"
-rev1__errors: "0 findings"
-rev1__comments: "skipped by chooser"
-rev1__types: "skipped by chooser"
-rev1__docs: "skipped by chooser"
-rev1__simplify: "skipped by chooser"
-rev1__synthesize:
+review__code: "2 findings (Important)"
+review__seams: "0 findings"
+review__tests: "1 finding (Important)"
+review__errors: "0 findings"
+review__comments: "skipped by chooser"
+review__types: "skipped by chooser"
+review__docs: "skipped by chooser"
+review__simplify: "skipped by chooser"
+review__synthesize:
   ready: false
   findings_summary: "stub: 3 Important findings open"
-flag1: '{"ready":"false"}'
+initial-ready: '{"ready":"false"}'
 fix__record-start: '{"start":"recorded"}'
 fix__implement:
   done: true
@@ -37,8 +39,9 @@ fix__implement:
   summary: "stub: findings fixed, pushed"
 fix__record-green: '{"green":"recorded"}'
 fix__assert-changed: "2 files changed"
-rev2__scope: "light mode; delta since cursor"
-rev2__choose:
+gate-correction-green: '{"gate":"green"}'
+recheck__scope: "light mode; delta since cursor"
+recheck__choose:
   run_tests: "false"
   run_errors: "false"
   run_comments: "false"
@@ -46,18 +49,18 @@ rev2__choose:
   run_docs: "false"
   run_simplify: "false"
   reasoning: "stub: delta is small"
-rev2__code: "prior findings fixed; 0 new"
-rev2__seams: "0 findings"
-rev2__tests: "skipped by chooser"
-rev2__errors: "skipped by chooser"
-rev2__comments: "skipped by chooser"
-rev2__types: "skipped by chooser"
-rev2__docs: "skipped by chooser"
-rev2__simplify: "skipped by chooser"
-rev2__synthesize:
+recheck__code: "prior findings fixed; 0 new"
+recheck__seams: "0 findings"
+recheck__tests: "skipped by chooser"
+recheck__errors: "skipped by chooser"
+recheck__comments: "skipped by chooser"
+recheck__types: "skipped by chooser"
+recheck__docs: "skipped by chooser"
+recheck__simplify: "skipped by chooser"
+recheck__synthesize:
   ready: true
   findings_summary: "stub: no open Critical/Important"
-flag2: '{"ready":"true"}'
+iteration-ready: '{"ready":"true"}'
 gate-ready: '{"ready":"true"}'
 validate__validate:
   green: true
